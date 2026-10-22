@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1c">
+  <meta name="description" content="Portfolio of Romero Micheaux: Generative AI applications, AWS Bedrock integrations, RAG, automation, and technical evaluation.">
+  <title>Romero Micheaux | Generative AI Applications Portfolio</title>
+  <style>
+    :root{--bg:#080e1c;--surface:#101b30;--surface2:#14223b;--line:#253651;--ink:#eaf3ff;--muted:#a1b1ca;--cyan:#65e4e1;--violet:#ab9cff;--lime:#c0f6a2;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}::selection{background:#265f6b;color:#fff}
+    body:before{content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:680px;background:radial-gradient(ellipse at 75% 22%,rgba(65,153,177,.16),transparent 43%),radial-gradient(ellipse at 20% 0,rgba(119,95,203,.12),transparent 42%);z-index:-1}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.nav{position:sticky;top:0;z-index:20;background:rgba(8,14,28,.91);border-bottom:1px solid rgba(145,181,212,.13);backdrop-filter:blur(18px)}.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:20px}.brand{font-weight:850;letter-spacing:.015em;text-decoration:none;font-size:1.1rem}.brand span{color:var(--cyan)}.nav-links{display:flex;gap:28px;align-items:center}.nav-links a{text-decoration:none;color:#c3d0e4;font-size:.92rem;font-weight:600}.nav-links a:hover,.footer a:hover{color:var(--cyan)}.nav-cta{border:1px solid #4b788c;padding:10px 15px;border-radius:10px}.menu-toggle{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:8px;font:inherit}
+    .hero{padding:102px 0 86px;display:grid;grid-template-columns:1.15fr .85fr;gap:58px;align-items:center}.eyebrow,.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.18em;font-weight:850;color:var(--cyan)}.eyebrow{display:inline-flex;align-items:center;gap:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px rgba(192,246,162,.7)}h1{font-size:clamp(2.8rem,5.4vw,5.25rem);line-height:1.04;letter-spacing:-.06em;margin:20px 0 22px;font-weight:850}h1 em{font-style:normal;color:var(--cyan)}.lead{color:#bbcbdf;font-size:1.15rem;max-width:670px;line-height:1.8}.hero-actions,.card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:750;font-size:.91rem;border:1px solid var(--line);transition:transform .15s,border-color .15s,background .15s}.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}.btn-primary{background:var(--cyan);border-color:var(--cyan);color:#081525}.btn-primary:hover{background:#8cf0ed}.btn-secondary{background:#17243b;color:var(--ink)}.hero-note{font-size:.84rem;color:var(--muted);margin-top:24px}.hero-note strong{color:#d7e7f7}
+    .visual{background:linear-gradient(140deg,rgba(21,40,64,.98),rgba(13,23,42,.98));border:1px solid #35506b;border-radius:22px;padding:22px;box-shadow:0 25px 70px #0005;position:relative;overflow:hidden}.visual:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(75,221,216,.1);filter:blur(60px);right:-65px;top:-70px}.terminal-head{display:flex;gap:7px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}.terminal-head i{width:9px;height:9px;border-radius:50%;background:#68788d}.terminal-head i:first-child{background:#f18b86}.terminal-head i:nth-child(2){background:#e9c17a}.terminal-head i:nth-child(3){background:#88c99a}.terminal-head span{margin-left:auto;color:#7e95b0;font:600 .7rem ui-monospace,monospace}.flow-title{font-size:.77rem;font-weight:800;color:#a7bcd5;letter-spacing:.12em;text-transform:uppercase;margin:23px 0 18px}.node{border:1px solid #34516d;border-radius:12px;background:#182b45;padding:14px 16px;display:flex;align-items:center;gap:13px}.node strong{display:block;font-size:.88rem}.node small{display:block;color:#98b1cd;font-size:.73rem;margin-top:3px}.node-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#204958;color:#8df4e6;font-weight:850;flex-shrink:0}.flow-arrow{text-align:center;color:#61c8d0;font-size:1.25rem;height:26px}.flow-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flow-split .node{padding:12px}.flow-split .node-icon{width:30px;height:30px}.visual-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:21px;font-size:.73rem;color:#9db1c8}.visual-foot span:last-child{color:var(--lime)}
+    .section{padding:75px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}.section h2{font-size:clamp(1.9rem,3vw,2.65rem);letter-spacing:-.04em;margin:9px 0 0;line-height:1.15}.section-desc{max-width:460px;color:var(--muted);margin:0}.feature{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;background:linear-gradient(125deg,#162842,#101a2e);border:1px solid #3a5773;border-radius:19px;padding:36px;margin-top:26px}.feature h3{font-size:clamp(1.7rem,2.5vw,2.5rem);line-height:1.2;letter-spacing:-.04em;margin:14px 0}.feature p,.project p{color:#b5c5dc}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #386c75;color:#96f2e8;background:#15333e;border-radius:100px;padding:5px 10px;font-size:.71rem;font-weight:850;letter-spacing:.035em}.pill-dev{color:#e4d4ff;border-color:#5e527d;background:#2a2544}.pill-muted{color:#c5d4e6;border-color:#40536b;background:#223148}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tag{font-size:.74rem;color:#c6d7e9;border:1px solid #334760;background:#1b2b43;border-radius:7px;padding:5px 9px}.feature-side{border-left:1px solid #3a4c66;padding-left:27px}.feature-side h4{margin:2px 0 17px;font-size:.84rem;letter-spacing:.04em;color:#dce9f8}.feature-side .item{margin-bottom:18px}.feature-side .item strong{font-size:.87rem}.feature-side .item p{font-size:.8rem;line-height:1.5;margin:4px 0 0}.small-note{font-size:.78rem;color:#a6b7ce;margin-top:20px}
+    .filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filter{cursor:pointer;border:1px solid #344760;border-radius:9px;background:#142137;color:#b9c9df;padding:9px 14px;font:700 .8rem inherit;font-family:inherit;font-size:.8rem;font-weight:750}.filter[aria-pressed="true"]{background:#265760;color:#eafffd;border-color:#5dc9cb}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:27px;display:flex;flex-direction:column;min-height:284px}.project:hover{border-color:#496d84}.project h3{font-size:1.24rem;letter-spacing:-.025em;margin:15px 0 5px}.project p{font-size:.91rem;line-height:1.65;margin:8px 0}.project .card-actions{margin-top:auto;padding-top:18px}.project .card-actions a{font-size:.82rem;color:var(--cyan);text-decoration:none;font-weight:800}.project .card-actions a:hover{text-decoration:underline}.project .card-actions a+a:before{content:"·";margin-right:12px;color:#6f839e}.project[hidden]{display:none}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.skill{background:#101c30;border:1px solid var(--line);border-radius:15px;padding:25px}.skill h3{font-size:1rem;margin:0 0 13px}.skill p{color:#b5c5d9;font-size:.89rem;line-height:1.7;margin:0}.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start}.about p{color:#b9c9dd;line-height:1.8}.timeline{border-left:1px solid #38516b;padding-left:23px}.timeline-item{position:relative;padding-bottom:23px}.timeline-item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);left:-28px;top:7px}.timeline-item strong{display:block}.timeline-item small{color:#8ea9c7}.timeline-item p{margin:7px 0 0;font-size:.88rem}
+    .cta{border:1px solid #3a6372;background:linear-gradient(110deg,#152b3d,#18243e);border-radius:20px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:28px}.cta h2{margin:0 0 12px;font-size:2rem;letter-spacing:-.04em}.cta p{margin:0;color:#bdcde0}.footer{border-top:1px solid var(--line);margin-top:75px;padding:28px 0 45px;color:#8298b3;font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:20px}.footer a{text-decoration:none;color:#afc3d9}.footer-links{display:flex;gap:18px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:66px}.visual{max-width:560px}.feature{grid-template-columns:1fr}.feature-side{border-left:0;border-top:1px solid #3a4c66;padding:22px 0 0}.skills{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:15px}.cta{display:block}.cta .hero-actions{margin-top:22px}}
+    @media(max-width:590px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav-inner{min-height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#0e192a;border-bottom:1px solid var(--line);padding:20px 16px;flex-direction:column;align-items:stretch;gap:12px}.nav-links.open{display:flex}.nav-links a{padding:9px}.hero{padding-top:50px;padding-bottom:55px}h1{font-size:2.85rem}.lead{font-size:1.02rem}.section{padding:55px 0}.cards,.skills{grid-template-columns:1fr}.feature{padding:24px}.visual{padding:17px}.node{padding:10px}.node strong{font-size:.78rem}.node small{font-size:.67rem}.node-icon{width:30px;height:30px}.flow-split{gap:8px}.flow-split .node{gap:6px}.flow-split .node-icon{display:none}.cta{padding:28px}.footer-inner{flex-direction:column}.hero-actions .btn{flex:1}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+  <style id="romero-matrix-portfolio-theme">
+:root{--matrix-cyan:#39d9f3;--matrix-amber:#ffbf56;--matrix-gold:#ffd98a;--matrix-ink:#07101c}
+#romero-matrix-rain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+#romero-matrix-rain canvas{display:block;width:100%;height:100%}
+body{background-color:var(--matrix-ink)}
+body > :not(#romero-matrix-rain){position:relative;z-index:1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--matrix-amber);outline-offset:4px}
+a:hover{color:var(--matrix-gold)}
+.matrix-featured{border-color:rgba(255,191,86,.42)!important;box-shadow:0 0 28px rgba(255,191,86,.07)}
+.matrix-featured .matrix-kicker,.matrix-highlight{color:var(--matrix-amber)!important}
+.matrix-gold-cta{background:linear-gradient(120deg,#ffc568,#eaa13a)!important;color:#111827!important;border-color:transparent!important;font-weight:700}
+.matrix-gold-cta:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){#romero-matrix-rain{display:none!important}}
+
+/* Keep the original sticky nav above the decorative rain and page sections. */
+body > header.nav{z-index:20}
+body > main,body > footer{z-index:1}
+#romero-matrix-rain{opacity:.42}
+@media (max-width:700px){#romero-matrix-rain{opacity:.24}}
+
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Romero Micheaux, home">ROMERO<span> / AI</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu ☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#work">Projects</a><a href="#roadmap">Agentic roadmap</a><a href="#capabilities">Capabilities</a><a href="#about">About</a><a class="nav-cta" href="#connect">Connect ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Generative AI • Integration • AWS</div>
+        <h1>Building AI that <em>does useful work.</em></h1>
+        <p class="lead">I'm <strong>Romero Micheaux</strong>. I build and test practical generative AI applications—connecting language models, APIs, cloud services, and real operational workflows. My background in enterprise IT helps me design around how systems actually behave.</p>
+        <div class="hero-actions"><a class="btn btn-primary matrix-gold-cta" href="#work">Explore projects <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://github.com/romeromicheaux" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <p class="hero-note"><strong>Up next:</strong> Beginning agentic AI development within RomeroOps-AI—Python, Bedrock tool calling, multi-step investigation, and human approval.</p>
+      </div>
+      <div class="visual" role="img" aria-label="Conceptual diagram of the RomeroOps-AI platform: operations evidence flows through AWS Lambda and Bedrock to RAG investigation and Slack interfaces. Agentic tool calling is in development.">
+        <div class="terminal-head"><i></i><i></i><i></i><span>ROMEROOPS-AI / SYSTEM VIEW</span></div>
+        <div class="flow-title">Operational evidence → AI investigation</div>
+        <div class="node"><span class="node-icon">01</span><div><strong>Operations signals</strong><small>CloudWatch logs • incident context</small></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="node"><span class="node-icon">02</span><div><strong>AWS Lambda + Amazon Bedrock</strong><small>Model inference • Python / API integration</small></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-split">
+          <div class="node"><span class="node-icon">03</span><div><strong>RAG search</strong><small>Historical incidents</small></div></div>
+          <div class="node"><span class="node-icon">04</span><div><strong>Interfaces</strong><small>Dashboard • Slack</small></div></div>
+        </div>
+        <div class="visual-foot"><span>Agentic tool use + approvals</span><span>IN DEVELOPMENT ↗</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work">
+      <div class="section-head"><div><div class="kicker matrix-highlight">Selected work</div><h2>Projects, not just buzzwords.</h2></div><p class="section-desc">Working applications, published demos, and clearly labeled prototypes. Each project shows a different part of my AI and software development journey.</p></div>
+      <article class="feature matrix-featured" aria-labelledby="flagship-title">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span> Flagship • Built & evolving</span>
+          <h3 id="flagship-title">RomeroOps-AI</h3>
+          <p>An AI-assisted operations investigation platform combining Amazon Bedrock, AWS Lambda, API Gateway, historical-incident retrieval, and user-facing interfaces. Its RAG workflow searches past incident records; an agentic investigation layer is the next development phase.</p>
+          <div class="tags"><span class="tag">Amazon Bedrock</span><span class="tag">RAG / Knowledge Bases</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">Python</span><span class="tag">Slack / Node.js</span></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="https://romeromicheaux.github.io/RomeroOps-AI/architecture/" target="_blank" rel="noopener noreferrer">View architecture ↗</a><a class="btn btn-secondary" href="https://github.com/romeromicheaux/RomeroOps-AI" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a class="btn btn-secondary" href="https://app.joinhandshake.com/ai-showcase/projects/3649473?ref=profile" target="_blank" rel="noopener noreferrer">Project write-up ↗</a></div>
+        </div>
+        <div class="feature-side"><h4>PLATFORM CAPABILITIES</h4>
+          <div class="item"><strong>01 / AI-assisted investigation</strong><p>Use cloud signals and model inference to support technical incident analysis.</p></div>
+          <div class="item"><strong>02 / Historical incident RAG</strong><p>Retrieve relevant prior incidents through Bedrock Knowledge Bases and an API-backed dashboard.</p></div>
+          <div class="item"><strong>03 / Slack integration</strong><p>Connect conversational workflows to Amazon Bedrock through a Node.js application.</p></div>
+          <div class="item"><span class="pill pill-dev">NEXT: Agentic AI</span><p>Next development phase: Bedrock tool calling, multi-step investigation, human approval, and evaluation. These features are planned, not yet tested.</p></div>
+        </div>
+      </article>
+      <div class="kicker" style="margin:44px 0 15px">Project library · existing work and next steps</div>
+      <div class="filterbar" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button><button class="filter" type="button" data-filter="automation" aria-pressed="false">Automation & apps</button><button class="filter" type="button" data-filter="data" aria-pressed="false">Data & dashboards</button><button class="filter" type="button" data-filter="prototype" aria-pressed="false">Prototypes & learning</button></div>
+      <div class="cards" id="project-grid">
+        <article class="project" data-category="automation"><div><span class="pill">Published repository</span><h3>Remote Rocketship Job Agent</h3><p>A Node.js job-search automation project that connects to the Remote Rocketship API, processes resume content, and uses matching logic to compare opportunities with candidate experience. The matching approach is rules-based rather than an LLM agent.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Resume parsing</span><span class="tag">Automation</span></div></div><div class="card-actions"><a href="https://github.com/romeromicheaux/RemoteRocketship-JobAgent" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div></article>
+        <article class="project" data-category="automation"><div><span class="pill">Live application</span><h3>Job Fit Analyzer</h3><p>A resume-to-job-description comparison app. Testing revealed that an early version overrated transferable experience, so I revised the weighting of required qualifications, retested the results, and added resume upload for other users.</p><div class="tags"><span class="tag">Web application</span><span class="tag">Job analysis</span><span class="tag">Decision support</span></div></div><div class="card-actions"><a href="https://job-fit-analyzer.romemicheaux1.chatgpt.site/" target="_blank" rel="noopener noreferrer">Open live app ↗</a><a href="https://app.joinhandshake.com/ai-showcase/projects/3479716?ref=profile" target="_blank" rel="noopener noreferrer">Project write-up ↗</a></div></article>
+        <article class="project" data-category="data"><div><span class="pill">Live dashboard</span><h3>DFW Weather 2026</h3><p>A browser-based weather data visualization exploring the difference between measured temperature and how it felt, with humidity and precipitation context. Built to make a real dataset easier to interpret.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Data visualization</span></div></div><div class="card-actions"><a href="https://romeromicheaux.github.io/DFW-Weather-2026/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a><a href="https://github.com/romeromicheaux/DFW-Weather-2026" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>
+        <article class="project" data-category="prototype"><div><span class="pill pill-muted">Local prototype</span><h3>Python Airline Incident Investigator</h3><p>A fictionalized airline operations scenario used to practice incident timelines, evidence analysis, escalation decisions, and structured updates. A bridge between operational expertise and Python-based investigation workflows.</p><div class="tags"><span class="tag">Python</span><span class="tag">Incident analysis</span><span class="tag">Scenario simulation</span></div></div><div class="card-actions"><span class="small-note">Public demo / repository not yet linked</span></div></article>
+        <article class="project" data-category="prototype"><div><span class="pill pill-dev">Planned · starting next</span><h3>Agentic AI Investigation Lab</h3><p>Upcoming work inside RomeroOps-AI—not a separate finished product. The plan starts with Python and Bedrock Converse tool calling, then moves to multi-tool investigations, code-enforced human approvals, scenario-based grading, and a future Slack /agent command.</p><div class="tags"><span class="tag">Amazon Bedrock</span><span class="tag">Python</span><span class="tag">Tool calling</span><span class="tag">Human-in-the-loop</span></div></div><div class="card-actions"><a href="https://github.com/romeromicheaux/RomeroOps-AI" target="_blank" rel="noopener noreferrer">Parent project ↗</a></div></article>
+        <article class="project" data-category="prototype"><div><span class="pill pill-muted">Study application · Replit</span><h3>AWS AI Practitioner Study Guide</h3><p>A personalized study application built in Replit for the AWS Certified AI Practitioner exam. Organizes approved study material into a library and supports concept recall and source checking.</p><div class="tags"><span class="tag">AWS AI Practitioner</span><span class="tag">Replit</span><span class="tag">Learning application</span></div></div><div class="card-actions"><a href="https://app.joinhandshake.com/ai-showcase/projects/3486981?ref=profile" target="_blank" rel="noopener noreferrer">Project write-up ↗</a><span class="small-note">Direct public demo not confirmed</span></div></article>
+        <article class="project" data-category="prototype"><div><span class="pill pill-muted">AI evaluation experiment</span><h3>Evaluating GPT-1 Through GPT-5</h3><p>A controlled prompt-following comparison using a limerick task. Documented differences in line count, rhyme, and adherence to the requested A-A-B-B-A structure across model generations.</p><div class="tags"><span class="tag">Model comparison</span><span class="tag">Instruction adherence</span><span class="tag">AI evaluation</span></div></div><div class="card-actions"><a href="https://app.joinhandshake.com/ai-showcase/projects/3478289?ref=profile" target="_blank" rel="noopener noreferrer">Read experiment ↗</a></div></article>
+        <article class="project" data-category="automation"><div><span class="pill pill-muted">RomeroOps-AI component</span><h3>RomeroOps Slack AI Assistant</h3><p>Built and tested a custom Slack app with Node.js, Slack Bolt, and Socket Mode. Its /compliment command returned responses in the developer sandbox; the broader RomeroOps-AI platform also integrates Bedrock and incident-search workflows. Shown separately here as a development milestone, not a separate flagship platform.</p><div class="tags"><span class="tag">Slack Bolt</span><span class="tag">Node.js</span><span class="tag">Socket Mode</span><span class="tag">Amazon Bedrock</span></div></div><div class="card-actions"><a href="https://app.joinhandshake.com/ai-showcase/projects/3505883?ref=profile" target="_blank" rel="noopener noreferrer">Project write-up ↗</a><a href="https://github.com/romeromicheaux/RomeroOps-AI" target="_blank" rel="noopener noreferrer">Parent repository ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="roadmap">
+      <div class="section-head"><div><div class="kicker">Next chapter · planned</div><h2>RomeroOps-AI goes agentic.</h2></div><p class="section-desc">Building on the working RAG and Slack integrations. These are development milestones, not finished capabilities.</p></div>
+      <div class="skills" style="margin-top:27px">
+        <div class="skill"><span class="pill pill-dev">Phase 01 · next</span><h3 style="margin-top:17px">Model-directed tool calling</h3><p>Use Python, Boto3, and Amazon Bedrock Converse to let Nova Lite request a read-only CloudWatch error lookup and interpret the returned evidence.</p></div>
+        <div class="skill"><span class="pill pill-dev">Phase 02 · planned</span><h3 style="margin-top:17px">Investigation and safety</h3><p>Add model-selected tools for logs, alarms, historical incidents, and simulated changes. Record the investigation trajectory and require human approval for simulated risky actions.</p></div>
+        <div class="skill"><span class="pill pill-dev">Phase 03 · planned</span><h3 style="margin-top:17px">Evaluation and Slack</h3><p>Grade repeated fictionalized incident scenarios, analyze failures, then integrate a new /agent command without disrupting the existing /investigate workflow.</p></div>
+      </div>
+      <p class="small-note">Project principle: keep existing working services intact, test each new step, and only mark features complete after they pass their done tests.</p>
+    </section>
+
+    <section class="section wrap" id="capabilities"><div class="kicker">Technical focus</div><h2>Where my experience connects.</h2><div class="skills" style="margin-top:27px">
+      <div class="skill"><h3>AI application integration</h3><p>Amazon Bedrock, RAG workflows, API Gateway, Lambda, model-powered features, and interfaces that connect AI to useful tasks.</p></div>
+      <div class="skill"><h3>Development & automation</h3><p>Python (actively developing), JavaScript / Node.js, HTML, CSS, REST APIs, and practical experimentation.</p></div>
+      <div class="skill"><h3>Operations & evaluation</h3><p>Enterprise incident response, observability concepts, structured AI output evaluation, comparative review, and human judgment in technical workflows.</p></div>
+    </div></section>
+
+    <section class="section wrap about" id="about"><div><div class="kicker">About</div><h2>Operational experience. Builder mindset.</h2><p>My career began in enterprise IT operations, where systems, incidents, and business impact had to be understood quickly. Today I'm applying that perspective to building and evaluating generative AI applications.</p><p>I work hands-on with AWS services, APIs, RAG, and web interfaces. I'm continuing to develop my Python and agentic AI skills by building on an existing working platform rather than presenting future capabilities as finished products.</p><p>I also bring a creative background in digital media and AI-assisted content production—experience that helps me think about clarity, usability, and how people actually interact with technology.</p></div><div class="timeline" aria-label="Experience highlights"><div class="timeline-item"><strong>RomeroOps-AI · Application developer</strong><small>2026 – Present · Independent project</small><p>Designing and testing AI application integrations using AWS services.</p></div><div class="timeline-item"><strong>Mercor · AI evaluation</strong><small>2026 · Contract work</small><p>Comparative evaluation, rubric-based review, and quality assessment of AI-generated work.</p></div><div class="timeline-item"><strong>Enterprise IT operations</strong><small>Prior experience · Southwest Airlines and other organizations</small><p>Major incident coordination, technical troubleshooting workflows, and cross-team communication.</p></div><div class="timeline-item"><strong>Creative digital projects</strong><small>Ongoing</small><p>Visual direction, short-form video, and AI-assisted media production.</p></div></div></section>
+
+    <section class="wrap" id="connect"><div class="cta"><div><div class="kicker">Let's connect</div><h2>Interested in practical AI?</h2><p>Explore the code, review the projects, or connect about AI application and integration opportunities.</p></div><div class="hero-actions"><a class="btn btn-primary" href="https://github.com/romeromicheaux" target="_blank" rel="noopener noreferrer">My GitHub ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/romesunbreakable/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Romero Micheaux · Built with HTML, CSS & JavaScript</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/romeromicheaux" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuButton = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    menuButton.addEventListener('click', () => {const isOpen = navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));});
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const projects = [...document.querySelectorAll('[data-category]')];
+    filters.forEach(button => button.addEventListener('click', () => {const chosen = button.dataset.filter;filters.forEach(f => f.setAttribute('aria-pressed',String(f === button)));projects.forEach(card => {card.hidden = chosen !== 'all' && card.dataset.category !== chosen;});}));
+  </script>
+  <script id="romero-matrix-portfolio-rain">
+/* RomeroOps-AI ambient rain. Decorative only; never intercepts input. */
+(()=>{'use strict';if(document.getElementById('romero-matrix-rain'))return;
+const host=document.createElement('div');host.id='romero-matrix-rain';host.setAttribute('aria-hidden','true');
+const canvas=document.createElement('canvas');host.appendChild(canvas);document.body.prepend(host);
+const ctx=canvas.getContext('2d');if(!ctx)return;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');const narrow=matchMedia('(max-width: 700px)');
+let cols=[],w=0,h=0,dpr=1,last=0,raf=0;const font=17,chars='0123456789';
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cols=Array.from({length:Math.ceil(w/font)},(_,i)=>({x:i*font,y:Math.random()*h,speed:18+Math.random()*24}));ctx.clearRect(0,0,w,h)}
+function draw(t){raf=requestAnimationFrame(draw);if(t-last<75)return;const dt=Math.min((t-last||75)/1000,.15);last=t;ctx.clearRect(0,0,w,h);ctx.font='14px ui-monospace,SFMono-Regular,Consolas,monospace';ctx.textAlign='center';
+for(const c of cols){c.y+=c.speed*dt;if(c.y>h+20)c.y=-Math.random()*h*.65;const mid=w*.5,dist=Math.abs(c.x-mid)/mid;const strength=narrow.current? .35 : (.22+.55*dist);ctx.fillStyle=`rgba(45,221,209,${strength})`;for(let j=0;j<10;j++){ctx.fillStyle=`rgba(45,221,209,${strength*(1-j/11)})`;ctx.fillText(chars[(Math.random()*chars.length)|0],c.x,c.y-j*17);}}}
+function update(){cancelAnimationFrame(raf);if(motion.matches){host.style.display='none';return}host.style.display='block';resize();last=0;raf=requestAnimationFrame(draw)}
+addEventListener('resize',resize,{passive:true});motion.addEventListener('change',update);update();
+})();
+
+  </script>
+</body>
+</html>
